@@ -1,0 +1,202 @@
+{
+  "setup": {
+    "business_hours": 240.0,
+    "minutes_per_second": 10.0,
+    "skus": 120,
+    "seed": 11,
+    "items": 480,
+    "orders": 52155,
+    "kafka_events": 221729
+  },
+  "faults": {
+    "service_kills": {
+      "connect": 2,
+      "pipeline": 2,
+      "kafka": 1
+    },
+    "pipeline_deaths": [
+      "silver:orders@6",
+      "gold:demand@15",
+      "gold:position@25",
+      "exit -9",
+      "exit -9"
+    ],
+    "injected": {
+      "poison": 120,
+      "repeats": 4093
+    }
+  },
+  "silver": {
+    "products": {
+      "rows": 120,
+      "missing": 0,
+      "unexpected": 0,
+      "different": 0,
+      "examples": []
+    },
+    "stock_levels": {
+      "rows": 480,
+      "missing": 0,
+      "unexpected": 0,
+      "different": 0,
+      "examples": []
+    },
+    "stock_movements": {
+      "rows": 51143,
+      "missing": 0,
+      "unexpected": 0,
+      "different": 0,
+      "examples": []
+    },
+    "orders": {
+      "rows": 50164,
+      "missing": 0,
+      "unexpected": 0,
+      "different": 0,
+      "examples": []
+    },
+    "purchase_orders": {
+      "rows": 1371,
+      "missing": 0,
+      "unexpected": 0,
+      "different": 0,
+      "examples": []
+    }
+  },
+  "naive": {
+    "tables": {
+      "products": {
+        "rows": 120,
+        "missing": 0,
+        "unexpected": 0,
+        "different": 0,
+        "examples": []
+      },
+      "stock_levels": {
+        "rows": 480,
+        "missing": 0,
+        "unexpected": 0,
+        "different": 8,
+        "examples": [
+          [
+            "SKU-0016",
+            "POPUP"
+          ],
+          [
+            "SKU-0034",
+            "LOC-2"
+          ],
+          [
+            "SKU-0043",
+            "POPUP"
+          ]
+        ]
+      },
+      "stock_movements": {
+        "rows": 51143,
+        "missing": 0,
+        "unexpected": 0,
+        "different": 0,
+        "examples": []
+      },
+      "orders": {
+        "rows": 50164,
+        "missing": 0,
+        "unexpected": 0,
+        "different": 318,
+        "examples": [
+          [
+            "102622"
+          ],
+          [
+            "11059"
+          ],
+          [
+            "11176"
+          ]
+        ]
+      },
+      "purchase_orders": {
+        "rows": 1371,
+        "missing": 0,
+        "unexpected": 0,
+        "different": 0,
+        "examples": []
+      }
+    },
+    "ledger_items": 480,
+    "ledger_items_wrong": 408
+  },
+  "gold_demand": {
+    "hours": 32776,
+    "wrong": 0
+  },
+  "ledger": {
+    "items_edited_by_hand": 8,
+    "found": 8,
+    "false_alarms": 0
+  },
+  "quarantine": {
+    "events": 120,
+    "injected": 120,
+    "reasons": {
+      "not a change event": 58,
+      "no row data": 32,
+      "missing unit_price": 7,
+      "missing po_id": 8,
+      "bad type in on_hand": 5,
+      "missing movement_id": 5,
+      "missing order_id": 5
+    }
+  },
+  "schema_changes": [
+    [
+      "orders",
+      "promo_code"
+    ]
+  ],
+  "freshness": {
+    "events": 217516,
+    "p50_s": 24.2,
+    "p95_s": 56.9,
+    "max_s": 77.7,
+    "batches": 92,
+    "median_batch_s": 11.9
+  },
+  "late_orders": {
+    "watermark_hours": 2,
+    "units": 78214,
+    "units_dropped": 13965
+  },
+  "alerts": {
+    "streaming": {
+      "stockouts": 366,
+      "caught": 295,
+      "warnings": 552,
+      "useful": 254,
+      "median_notice_hours": 17.4
+    },
+    "nightly": {
+      "stockouts": 366,
+      "caught": 219,
+      "warnings": 381,
+      "useful": 184,
+      "median_notice_hours": 17.0
+    }
+  },
+  "files": {
+    "products": 1,
+    "stock_levels": 1,
+    "stock_movements": 18,
+    "orders": 2,
+    "purchase_orders": 1
+  },
+  "rebuild": {
+    "events": 221729,
+    "batches": 3,
+    "processing_seconds": 34.7,
+    "events_per_second": 6386,
+    "wrong_rows": 0,
+    "wrong_demand_hours": 0
+  }
+}
