@@ -23,7 +23,9 @@ class Settings:
     topic_prefix: str = "shop"
     cores: str = field(default_factory=lambda: _env("STOCKCDC_CORES", "4"))
     driver_memory: str = field(default_factory=lambda: _env("STOCKCDC_DRIVER_MEMORY", "4g"))
-    trigger: str = field(default_factory=lambda: _env("STOCKCDC_TRIGGER", "1 second"))
+    # Bronze writes a file per batch, so it waits a little. Silver starts as soon as it is free.
+    bronze_trigger: str = field(default_factory=lambda: _env("STOCKCDC_BRONZE_TRIGGER", "4 seconds"))
+    silver_trigger: str = field(default_factory=lambda: _env("STOCKCDC_SILVER_TRIGGER", "1 second"))
     # Every N silver batches: compact small files and refresh every stock position, not only touched ones.
     housekeeping_every: int = field(default_factory=lambda: int(_env("STOCKCDC_HOUSEKEEPING_EVERY", "25")))
 

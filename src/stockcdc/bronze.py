@@ -48,6 +48,6 @@ def start_bronze(spark: SparkSession, settings: Settings, tables: list[str]):
         .writeStream.format("delta")
         .queryName("bronze")
         .option("checkpointLocation", settings.checkpoint("bronze"))
-        .trigger(processingTime=settings.trigger)
+        .trigger(processingTime=settings.bronze_trigger)
         .start(path)
     )

@@ -130,7 +130,7 @@ def start_silver(spark: SparkSession, settings: Settings, contracts: dict[str, C
         .load(settings.table("bronze", "events"))
         .writeStream.queryName("silver_gold")
         .option("checkpointLocation", settings.checkpoint("silver_gold"))
-        .trigger(processingTime=settings.trigger)
+        .trigger(processingTime=settings.silver_trigger)
         .foreachBatch(handle)
         .start()
     )
