@@ -1,0 +1,59 @@
+# The contract for each source table: its key, its columns and their types.
+# A value that does not fit its type, or a missing required value, sends the event to quarantine.
+# A column that is not listed here is kept as text and logged in ops/schema_changes.
+tables:
+  products:
+    key: [sku]
+    columns:
+      sku: {type: string, required: true}
+      name: {type: string}
+      category: {type: string}
+      unit_price: {type: "decimal(10,2)", required: true}
+      lead_time_hours: {type: bigint, required: true}
+      updated_at: {type: timestamp, required: true}
+
+  stock_levels:
+    key: [sku, location_id]
+    columns:
+      sku: {type: string, required: true}
+      location_id: {type: string, required: true}
+      on_hand: {type: bigint, required: true}
+      reserved: {type: bigint, required: true}
+      updated_at: {type: timestamp, required: true}
+
+  stock_movements:
+    key: [movement_id]
+    append_only: true
+    columns:
+      movement_id: {type: bigint, required: true}
+      sku: {type: string, required: true}
+      location_id: {type: string, required: true}
+      movement_type: {type: string, required: true}
+      quantity: {type: bigint, required: true}
+      reference: {type: string}
+      event_ts: {type: timestamp, required: true}
+      recorded_at: {type: timestamp, required: true}
+
+  orders:
+    key: [order_id]
+    columns:
+      order_id: {type: bigint, required: true}
+      sku: {type: string, required: true}
+      location_id: {type: string, required: true}
+      quantity: {type: bigint, required: true}
+      status: {type: string, required: true}
+      channel: {type: string}
+      placed_at: {type: timestamp, required: true}
+      updated_at: {type: timestamp, required: true}
+
+  purchase_orders:
+    key: [po_id]
+    columns:
+      po_id: {type: bigint, required: true}
+      sku: {type: string, required: true}
+      location_id: {type: string, required: true}
+      quantity: {type: bigint, required: true}
+      status: {type: string, required: true}
+      ordered_at: {type: timestamp, required: true}
+      eta: {type: timestamp, required: true}
+      updated_at: {type: timestamp, required: true}
